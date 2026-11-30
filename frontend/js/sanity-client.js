@@ -31,3 +31,29 @@ export async function fetchFromSanity(query, params = {}) {
     throw error;
   }
 }
+
+// NAVIGATION CACHE
+
+export function cacheNavigationData(key, data) {
+    try {
+        sessionStorage.setItem(`filmoverse:${key}`, JSON.stringify(data));
+    } catch (error) {
+        console.warn("Failed to cache navigation data:", error);
+    }
+}
+
+export function getNavigationData(key) {
+    try {
+        const cacheKey = `filmoverse:${key}`;
+        const cached = sessionStorage.getItem(cacheKey);
+
+        if (cached === null) return null;
+
+        sessionStorage.removeItem(cacheKey);
+
+        return JSON.parse(cached);
+    } catch (error) {
+        console.warn("Failed to read navigation data:", error);
+        return null;
+    }
+}

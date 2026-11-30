@@ -38,15 +38,10 @@ const heroSwiper = new Swiper(".hero-swiper", {
 });
 
 
-
-
-
-
 import { fetchFromSanity } from './sanity-client.js';
 
-// =========================
+
 // SEARCH SECTION
-// =========================
 
 const moviesContainer = document.querySelector("#movies-container");
 const searchInput = document.querySelector("#movie-search");
@@ -54,7 +49,9 @@ const typeButtons = document.querySelectorAll(".search-type");
 const genreButtons = document.querySelectorAll(".genre-button");
 const loadMoreButton = document.querySelector("#load-more-button");
 
-const ITEMS_PER_PAGE = 20;
+const searchLandscape = window.matchMedia("(max-width: 767px) and (orientation: landscape)");
+
+let ITEMS_PER_PAGE = searchLandscape.matches ? 21 : 20;
 
 let allMovies = [];
 let filteredMovies = [];
@@ -65,10 +62,8 @@ let selectedGenre = null;
 let trendingOnly = false;
 let searchQuery = "";
 
-// =========================
-// LOAD MOVIES FROM SANITY
-// =========================
 
+// LOAD MOVIES FROM SANITY
 
 async function loadMovies() {
     try {
@@ -99,9 +94,8 @@ async function loadMovies() {
 }
 
 
-// =========================
 // FILTER MOVIES
-// =========================
+
 
 function applyFilters() {
   filteredMovies = allMovies.filter((movie) => {
@@ -126,9 +120,8 @@ function applyFilters() {
   updateLoadMore();
 }
 
-// =========================
+
 // RENDER MOVIE CARDS
-// =========================
 
 function renderMovies() {
   moviesContainer.innerHTML = "";
@@ -182,9 +175,8 @@ function renderMovies() {
   }
 }
 
-// =========================
+
 // LOAD MORE
-// =========================
 
 function updateLoadMore() {
   loadMoreButton.hidden = visibleCount >= filteredMovies.length;
@@ -196,18 +188,30 @@ loadMoreButton.addEventListener("click", () => {
   updateLoadMore();
 });
 
-// =========================
+// RESPONSIVE PAGINATION
+
+searchLandscape.addEventListener("change", () => {
+    const loadedPages = Math.ceil(visibleCount / ITEMS_PER_PAGE);
+
+    ITEMS_PER_PAGE = searchLandscape.matches ? 21 : 20;
+    visibleCount = loadedPages * ITEMS_PER_PAGE;
+
+    renderMovies();
+    updateLoadMore();
+});
+
+
 // SEARCH INPUT
-// =========================
+
 
 searchInput.addEventListener("input", (event) => {
   searchQuery = event.target.value.trim().toLowerCase();
   applyFilters();
 });
 
-// =========================
+
 // CONTENT TYPE & TRENDING
-// =========================
+
 
 typeButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -234,9 +238,8 @@ typeButtons.forEach((button) => {
   });
 });
 
-// =========================
+
 // GENRE FILTERS
-// =========================
 
 genreButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -256,9 +259,8 @@ genreButtons.forEach((button) => {
 });
 
 
-// =========================
 // GENRE FILTER FROM URL
-// =========================
+
 
 function applyGenreFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -278,17 +280,17 @@ function applyGenreFromUrl() {
   matchingButton.setAttribute("aria-pressed", "true");
 }
 
-// =========================
+
 // INITIAL LOAD
-// =========================
+
 
 applyGenreFromUrl();
 loadMovies();
 
 
-/* =========================
-   NAVIGATION FROM OTHER PAGES
-========================= */
+
+// NAVIGATION FROM OTHER PAGES
+
 
 function scrollToInitialSection() {
     const hash = window.location.hash;
@@ -325,10 +327,8 @@ function scrollToInitialSection() {
 scrollToInitialSection();
 
 
-
-// =========================
 // TOP 10 MOVIES & SERIES
-// =========================
+
 
 async function loadTopTen() {
   try {
@@ -364,9 +364,8 @@ async function loadTopTen() {
   }
 }
 
-// =========================
+
 // RENDER TOP 10 POSTERS
-// =========================
 
 
 function renderTopTen(items, containerSelector) {
@@ -426,46 +425,56 @@ function renderTopTen(items, containerSelector) {
 }
 
 
-// =========================
 // INITIALIZE SWIPERS
-// =========================
 
 function initTopTenSwipers() {
-  const swiperOptions = {
-    slidesPerView: 2,
-    spaceBetween: 16,
-    speed: 600,
-    watchOverflow: true,
-    breakpoints: {
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 16
-      },
-      992: {
-        slidesPerView: 5,
-        spaceBetween: 16
-      }
-    }
-  };
+    const landscape = window.matchMedia("(max-width: 767px) and (orientation: landscape)");
 
-  new Swiper(".top-movies-swiper", {
-    ...swiperOptions,
-    navigation: {
-      nextEl: ".top-movies-next"
-    }
-  });
+    const swiperOptions = {
+        slidesPerView: landscape.matches ? 3 : 2,
+        spaceBetween: 16,
+        speed: 600,
+        watchOverflow: true,
+        breakpoints: {
+            768: {
+                slidesPerView: 4,
+                spaceBetween: 16
+            },
+            992: {
+                slidesPerView: 5,
+                spaceBetween: 16
+            }
+        }
+    };
 
-  new Swiper(".top-series-swiper", {
-    ...swiperOptions,
-    navigation: {
-      nextEl: ".top-series-next"
-    }
-  });
+    const moviesSwiper = new Swiper(".top-movies-swiper", {
+        ...swiperOptions,
+        navigation: {
+            nextEl: ".top-movies-next"
+        }
+    });
+
+    const seriesSwiper = new Swiper(".top-series-swiper", {
+        ...swiperOptions,
+        navigation: {
+            nextEl: ".top-series-next"
+        }
+    });
+
+    landscape.addEventListener("change", () => {
+        const slidesPerView = landscape.matches ? 3 : 2;
+
+        [moviesSwiper, seriesSwiper].forEach((swiper) => {
+            swiper.originalParams.slidesPerView = slidesPerView;
+
+            if (window.innerWidth <= 767) {
+                swiper.params.slidesPerView = slidesPerView;
+                swiper.update();
+            }
+        });
+    });
 }
 
-// =========================
-// INITIAL LOAD
-// =========================
 
 loadTopTen();
 
@@ -500,9 +509,9 @@ async function loadHot() {
 }
 
 
-/* =========================
-   FORMAT MOVIE RUNTIME
-========================= */
+
+// FORMAT MOVIE RUNTIME
+
 
 function formatRuntime(minutes) {
     if (minutes == null || minutes === "") return null;
@@ -522,9 +531,9 @@ function formatRuntime(minutes) {
     return `${hours} h ${remainingMinutes} min`;
 }
 
-// =========================
+
 // RENDER HOT SLIDES
-// =========================
+
 
 function renderHot(items) {
     const container = document.querySelector("#hot-container");
@@ -615,9 +624,9 @@ function renderHot(items) {
     }
 }
 
-// =========================
+
 // INITIALIZE HOT SWIPER
-// =========================
+
 
 function initHotSwiper() {
     new Swiper(".hot-swiper", {
@@ -640,18 +649,16 @@ function initHotSwiper() {
     });
 }
 
-// =========================
+
 // INITIAL LOAD
-// =========================
+
 
 loadHot();
 
 
 
-
-// =========================
 // BLOG SLIDER SECTION
-// =========================
+
 
 async function loadBlogSlider() {
   try {
@@ -675,9 +682,9 @@ async function loadBlogSlider() {
   }
 }
 
-// =========================
+
 // RENDER BLOG SLIDES
-// =========================
+
 
 function renderBlogSlider(blogs) {
     const container = document.querySelector("#blog-slider-container");
@@ -711,9 +718,9 @@ function renderBlogSlider(blogs) {
     }
 }
 
-// =========================
+
 // UPDATE ACTIVE BLOG CONTENT
-// =========================
+
 
 function updateActiveBlog(blogs, index) {
   const blog = blogs[index];
@@ -735,9 +742,9 @@ function updateActiveBlog(blogs, index) {
 }
 
 
-// =========================
+
 // INITIALIZE BLOG SWIPER
-// =========================
+
 
 function initBlogSwiper(blogs) {
     const container = document.querySelector("#blog-slider-container");
@@ -794,17 +801,16 @@ function initBlogSwiper(blogs) {
 }
 
 
-// =========================
+
 // INITIAL LOAD
-// =========================
+
 
 loadBlogSlider();
 
 
 
-// =========================
 // NEWSLETTER SECTION
-// =========================
+
 
 const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterEmail = document.querySelector("#newsletter-email");

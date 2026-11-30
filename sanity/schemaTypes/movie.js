@@ -33,7 +33,7 @@ export default defineType({
             type: 'slug',
                 options: {
                     source: 'name',
-                    maxLenght: 96,
+                    maxLength: 96,
                 },
             validation: (Rule) => Rule.required(),
         }),

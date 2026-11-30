@@ -3,34 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Filmoverse | Discover Movies, TV Shows & Cinema Stories</title>
     <meta name="description" content="Explore movies, TV shows, IMDb ratings, trending titles, and captivating cinema stories. Discover your next favorite watch on Filmoverse.">
-    <meta name="theme-color" content="#ECEBEB">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png">
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Filmoverse | Discover Movies, TV Shows & Cinema Stories">
-    <meta property="og:description" content="Explore movies, TV shows, IMDb ratings, trending titles, and captivating cinema stories. Discover your next favorite watch on Filmoverse.">
-    <meta property="og:url" content="https://tvoj-domen.com/">
-    <meta property="og:image" content="https://tvoj-domen.com/assets/images/opengraph.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="ELAN">
-    <meta property="og:locale" content="en_US">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+
+    <script>
+        try {
+            if (!sessionStorage.getItem("filmoverse:visited")) {
+                document.documentElement.classList.add("show-preloader");
+
+                setTimeout(() => {
+                    document.documentElement.classList.remove("show-preloader");
+                }, 8000);
+            }
+        } catch (error) {
+            console.warn("Session storage unavailable:", error);
+        }
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/home.css">
     <link rel="stylesheet" href="./css/components.css">
-    <script src="./js/components.js" defer></script>
-    
 
+    <script src="./js/components.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="module" src="./js/home.js"></script>
+    <script type="module" src="./js/navigation.js"></script>
+    <script src="./js/preloader.js" defer></script>
 </head>
 
 <body>
+
+  <div class="preloader" aria-hidden="true">
+      <img src="./assets/images/FILMOVERSE.svg" alt="" class="preloader__logo">
+  </div>
 
   <div id="navbar-placeholder"></div>
 
@@ -51,7 +64,6 @@
               </div>
             </div>
         </div>
-
         <div class="swiper-slide hero-slide">
             <picture>
                 <source media="(max-width: 767px)" srcset="./assets/images/hero-two-mobile.webp">
@@ -66,7 +78,6 @@
               </div>
             </div>
         </div>
-
         <div class="swiper-slide hero-slide">
             <picture>
                 <source media="(max-width: 767px)" srcset="./assets/images/hero-three-mobile.webp">
@@ -81,7 +92,6 @@
               </div>
             </div>
         </div>
-
         <div class="swiper-slide hero-slide">
             <picture>
                 <source media="(max-width: 767px)" srcset="./assets/images/hero-four-mobile.webp">
@@ -96,7 +106,6 @@
               </div>
             </div>
         </div>
-
         <div class="swiper-slide hero-slide">
             <picture>
                 <source media="(max-width: 767px)" srcset="./assets/images/hero-five-mobile.webp">
@@ -111,7 +120,6 @@
               </div>
             </div>
         </div>
-
         <div class="swiper-slide hero-slide">
             <picture>
                 <source media="(max-width: 767px)" srcset="./assets/images/hero-six-mobile.webp">
@@ -128,7 +136,6 @@
         </div>
       </div>
     </div>
-
     <div class="hero-thumbnails">
       <div class="hero-thumbnails__viewport">
       <div class="swiper thumbs-swiper">
@@ -136,24 +143,19 @@
           <div class="swiper-slide">
             <img src="./assets/images/hero-one-thumbnail.webp" alt="South Wind thumbnail">
           </div>
-
           <div class="swiper-slide">
             <img src="./assets/images/hero-two-thumbnail.webp" alt="Sunday thumbnail">
           </div>
-
-           <div class="swiper-slide">
+          <div class="swiper-slide">
             <img src="./assets/images/hero-three-thumbnail.webp" alt="Tycoon thumbnail">
           </div>
-
-           <div class="swiper-slide">
+          <div class="swiper-slide">
             <img src="./assets/images/hero-four-thumbnail.webp" alt="King Petar thumbnail">
           </div>
-
-           <div class="swiper-slide">
+          <div class="swiper-slide">
             <img src="./assets/images/hero-five-thumbnail.webp" alt="4 Roses thumbnail">
           </div>
-
-           <div class="swiper-slide">
+          <div class="swiper-slide">
             <img src="./assets/images/hero-six-thumbnail.webp" alt="Son's Will thumbnail">
           </div>
         </div>
@@ -162,209 +164,140 @@
     </div>
   </section>
 
-  <!-- SEARCH SECTION -->
-<section class="section search-section" id="search">
-  <div class="container-lg">
-
-    <!-- HEADER -->
-    <div class="search-header">
-      <h2 class="search-heading">Explore the<br>World of Film</h2>
-      <p class="search-description">Search, discover, and dive into a curated collection of movies and series. Find new favorites, revisit classics, and explore stories across every genre.</p>
-    </div>
-
-    <!-- SEARCH CONTROLS -->
-    <div class="search-controls">
-
-      <!-- SEARCH INPUT -->
-      <div class="search-input">
-        <img src="./assets/icons/search.svg" alt="" aria-hidden="true">
-        <input type="search" id="movie-search" placeholder="Search" aria-label="Search movies and TV shows">
+  <section class="section search-section" id="search">
+    <div class="container-lg">
+      <div class="search-header">
+        <h2 class="search-heading">Explore the<br>World of Film</h2>
+        <p class="search-description">Search, discover, and dive into a curated collection of movies and series. Find new favorites, revisit classics, and explore stories across every genre.</p>
       </div>
-
-      <!-- CONTENT FILTERS -->
-      <div class="search-types">
-        <button type="button" class="search-type" data-type="movie">
-          <img src="./assets/icons/movie.svg" alt="" aria-hidden="true">
-          <span>Movies</span>
-        </button>
-
-        <button type="button" class="search-type" data-type="series">
-          <img src="./assets/icons/tv.svg" alt="" aria-hidden="true">
-          <span>TV Shows</span>
-        </button>
-
-        <button type="button" class="search-type" data-type="trending">
-          <img src="./assets/icons/trending.svg" alt="" aria-hidden="true">
-          <span>Trending</span>
-        </button>
+      <div class="search-controls">
+        <div class="search-input">
+          <img src="./assets/icons/search.svg" alt="" aria-hidden="true">
+          <input type="search" id="movie-search" placeholder="Search" aria-label="Search movies and TV shows">
+        </div>
+        <div class="search-types">
+          <button type="button" class="search-type" data-type="movie">
+            <img src="./assets/icons/movie.svg" alt="" aria-hidden="true">
+            <span>Movies</span>
+          </button>
+          <button type="button" class="search-type" data-type="series">
+            <img src="./assets/icons/tv.svg" alt="" aria-hidden="true">
+            <span>TV Shows</span>
+          </button>
+          <button type="button" class="search-type" data-type="trending">
+            <img src="./assets/icons/trending.svg" alt="" aria-hidden="true">
+            <span>Trending</span>
+          </button>
+        </div>
       </div>
-
+      <div class="search-genres">
+        <button type="button" class="genre-button" data-genre="Action">Action</button>
+        <button type="button" class="genre-button" data-genre="Drama">Drama</button>
+        <button type="button" class="genre-button" data-genre="Horror">Horror</button>
+        <button type="button" class="genre-button" data-genre="Comedy">Comedy</button>
+        <button type="button" class="genre-button" data-genre="Biography">Biography</button>
+        <button type="button" class="genre-button" data-genre="Crime">Crime</button>
+        <button type="button" class="genre-button" data-genre="Mystery">Mystery</button>
+        <button type="button" class="genre-button" data-genre="Romance">Romance</button>
+      </div>
+      <div class="search-grid" id="movies-container"></div>
+      <div class="search-load-more">
+        <button type="button" class="search-load-more__button" id="load-more-button">Load More</button>
+      </div>
     </div>
+  </section>
 
-    <!-- GENRE FILTERS -->
-    <div class="search-genres">
-      <button type="button" class="genre-button" data-genre="Action">Action</button>
-      <button type="button" class="genre-button" data-genre="Drama">Drama</button>
-      <button type="button" class="genre-button" data-genre="Horror">Horror</button>
-      <button type="button" class="genre-button" data-genre="Comedy">Comedy</button>
-      <button type="button" class="genre-button" data-genre="Biography">Biography</button>
-      <button type="button" class="genre-button" data-genre="Crime">Crime</button>
-      <button type="button" class="genre-button" data-genre="Mystery">Mystery</button>
-      <button type="button" class="genre-button" data-genre="Romance">Romance</button>
+  <section class="top-ten-section">
+    <div class="container-lg">
+      <div class="top-ten-group">
+        <h2 class="top-ten-heading">Top 10 Movies</h2>
+        <div class="top-ten-slider">
+          <div class="swiper top-movies-swiper">
+            <div class="swiper-wrapper" id="top-movies-container">
+            </div>
+          </div>
+          <button type="button" class="top-ten-next top-movies-next" aria-label="Next movies">
+            <img src="./assets/icons/arrow-right.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+      <div class="top-ten-group">
+        <h2 class="top-ten-heading">Top 10 Series</h2>
+        <div class="top-ten-slider">
+          <div class="swiper top-series-swiper">
+            <div class="swiper-wrapper" id="top-series-container">
+            </div>
+          </div>
+          <button type="button" class="top-ten-next top-series-next" aria-label="Next series">
+            <img src="./assets/icons/arrow-right.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- MOVIES & SERIES GRID -->
-    <div class="search-grid" id="movies-container">
-      <!-- Cards generated from Sanity CMS -->
+  <section class="hot-section" id="hot">
+    <div class="container-lg">
+      <div class="swiper hot-swiper">
+        <div class="swiper-wrapper" id="hot-container">
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- LOAD MORE -->
-    <div class="search-load-more">
-      <button type="button" class="search-load-more__button" id="load-more-button">Load More</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- TOP 10 SECTION -->
-<section class="top-ten-section">
-  <div class="container-lg">
-
-    <!-- TOP 10 MOVIES -->
-    <div class="top-ten-group">
-      <h2 class="top-ten-heading">Top 10 Movies</h2>
-
-      <div class="top-ten-slider">
-        <div class="swiper top-movies-swiper">
-          <div class="swiper-wrapper" id="top-movies-container">
-            <!-- Movie posters generated from Sanity CMS -->
+  <section id="blog" class="section blog-section">
+    <div class="container-lg">
+      <div class="blog-header">
+        <h2 class="blog-heading">Keep exploring the world of domestic cinema</h2>
+        <p class="blog-description">Browse the blog, revisit the classics, and discover the stories that shaped our film culture.</p>
+      </div>
+      <div class="blog-slider">
+        <button type="button" class="blog-slider__prev" aria-label="Previous blog">
+          <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true">
+        </button>
+        <div class="swiper blog-swiper">
+          <div class="swiper-wrapper" id="blog-slider-container">
           </div>
         </div>
-
-        <button type="button" class="top-ten-next top-movies-next" aria-label="Next movies">
+        <button type="button" class="blog-slider__next" aria-label="Next blog">
           <img src="./assets/icons/arrow-right.svg" alt="" aria-hidden="true">
         </button>
       </div>
-    </div>
-
-    <!-- TOP 10 SERIES -->
-    <div class="top-ten-group">
-      <h2 class="top-ten-heading">Top 10 Series</h2>
-
-      <div class="top-ten-slider">
-        <div class="swiper top-series-swiper">
-          <div class="swiper-wrapper" id="top-series-container">
-            <!-- Series posters generated from Sanity CMS -->
-          </div>
-        </div>
-
-        <button type="button" class="top-ten-next top-series-next" aria-label="Next series">
-          <img src="./assets/icons/arrow-right.svg" alt="" aria-hidden="true">
-        </button>
+      <div class="blog-content">
+        <h3 class="blog-content__title" id="blog-active-title"></h3>
+        <p class="blog-content__summary" id="blog-active-summary"></p>
+        <a href="#" class="blog-content__button" id="blog-active-link">See more</a>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- HOT SECTION -->
-<section class="hot-section" id="hot">
-  <div class="container-lg">
-
-    <div class="swiper hot-swiper">
-      <div class="swiper-wrapper" id="hot-container">
-        <!-- Hot slides generated from Sanity CMS -->
+  <section class="section newsletter-section" id="newsletter">
+    <picture class="newsletter-background">
+      <source media="(max-width: 767px)" srcset="./assets/images/newsletter-mobile-bg.webp">
+      <source media="(max-width: 991px)" srcset="./assets/images/newsletter-tablet-bg.webp">
+      <img src="./assets/images/newsletter-desktop-bg.webp" alt="" aria-hidden="true">
+    </picture>
+    <div class="newsletter-overlay" aria-hidden="true"></div>
+    <div class="container-lg newsletter-container">
+      <div class="newsletter-content">
+        <h2 class="newsletter-heading">Stay in the Loop</h2>
+        <p class="newsletter-description">Get the latest reviews, curated collections, hidden gems, and must-watch releases delivered straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletter-form">
+            <div class="newsletter-form__fields">
+                <input type="email" class="newsletter-input" id="newsletter-email" name="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
+                <button type="submit" class="newsletter-submit">SUBMIT</button>
+            </div>
+            <label class="newsletter-consent">
+                <input type="checkbox" id="newsletter-consent" name="consent" required>
+                <span>I agree to receive Filmoverse emails and can unsubscribe anytime.</span>
+            </label>
+        </form>
+        <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- BLOG SLIDER SECTION -->
-<section id="blog" class="section blog-section">
-  <div class="container-lg">
-
-    <!-- HEADER -->
-    <div class="blog-header">
-      <h2 class="blog-heading">Keep exploring the world of domestic cinema</h2>
-      <p class="blog-description">Browse the blog, revisit the classics, and discover the stories that shaped our film culture.</p>
-    </div>
-
-    <!-- BLOG SLIDER -->
-    <div class="blog-slider">
-
-      <button type="button" class="blog-slider__prev" aria-label="Previous blog">
-        <img src="./assets/icons/arrow-left.svg" alt="" aria-hidden="true">
-      </button>
-
-      <div class="swiper blog-swiper">
-        <div class="swiper-wrapper" id="blog-slider-container">
-          <!-- Blog slides generated from Sanity CMS -->
-        </div>
-      </div>
-
-      <button type="button" class="blog-slider__next" aria-label="Next blog">
-        <img src="./assets/icons/arrow-right.svg" alt="" aria-hidden="true">
-      </button>
-
-    </div>
-
-    <!-- ACTIVE BLOG CONTENT -->
-    <div class="blog-content">
-      <h3 class="blog-content__title" id="blog-active-title"></h3>
-      <p class="blog-content__summary" id="blog-active-summary"></p>
-      <a href="#" class="blog-content__button" id="blog-active-link">See more</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- NEWSLETTER SECTION -->
-<section class="section newsletter-section" id="newsletter">
-
-  <!-- BACKGROUND IMAGE -->
-  <picture class="newsletter-background">
-    <source media="(max-width: 767px)" srcset="./assets/images/newsletter-mobile-bg.webp">
-    <source media="(max-width: 991px)" srcset="./assets/images/newsletter-tablet-bg.webp">
-    <img src="./assets/images/newsletter-desktop-bg.webp" alt="" aria-hidden="true">
-  </picture>
-
-  <!-- GRADIENT OVERLAY -->
-  <div class="newsletter-overlay" aria-hidden="true"></div>
-
-  <!-- CONTENT -->
-  <div class="container-lg newsletter-container">
-    <div class="newsletter-content">
-
-      <h2 class="newsletter-heading">Stay in the Loop</h2>
-
-      <p class="newsletter-description">Get the latest reviews, curated collections, hidden gems, and must-watch releases delivered straight to your inbox.</p>
-
-
-      <!-- NEWSLETTER FORM -->
-      <form class="newsletter-form" id="newsletter-form">
-          <div class="newsletter-form__fields">
-              <input type="email" class="newsletter-input" id="newsletter-email" name="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
-              <button type="submit" class="newsletter-submit">SUBMIT</button>
-          </div>
-
-          <label class="newsletter-consent">
-              <input type="checkbox" id="newsletter-consent" name="consent" required>
-              <span>I agree to receive Filmoverse emails and can unsubscribe anytime.</span>
-          </label>
-      </form>
-
-
-      <p class="newsletter-message" id="newsletter-message" role="status" aria-live="polite"></p>
-
-    </div>
-  </div>
-
-</section>
-
-
-<div id="footer-placeholder"></div>
-
+  <div id="footer-placeholder"></div>
 
 </body>
 </html>

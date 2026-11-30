@@ -1,7 +1,7 @@
 
-/* =========================
-   LOAD NAVBAR
-========================= */
+
+// LOAD NAVBAR
+
 
 async function loadNavbar() {
     const placeholder = document.getElementById("navbar-placeholder");
@@ -21,9 +21,8 @@ async function loadNavbar() {
     }
 }
 
-/* =========================
-   NAVBAR INTERACTIONS
-========================= */
+//  NAVBAR INTERACTIONS
+
 
 function initNavbar() {
     const navbar = document.querySelector(".navbar");
@@ -37,13 +36,26 @@ function initNavbar() {
     let menuOpen = false;
     let savedScrollY = 0;
 
+    // NAVBAR BACKGROUND
+
+    function updateNavbarBackground() {
+        if (menuOpen) return;
+
+        navbar.classList.toggle("is-scrolled", window.scrollY > 50);
+    }
+
+    window.addEventListener("scroll", updateNavbarBackground, {
+        passive: true
+    });
+
+    updateNavbarBackground();
+
     function openMenu() {
         if (menuOpen) return;
 
         savedScrollY = window.scrollY;
         menuOpen = true;
 
-        // Lock background scrolling.
         document.body.style.position = "fixed";
         document.body.style.top = `-${savedScrollY}px`;
         document.body.style.left = "0";
@@ -91,9 +103,14 @@ function initNavbar() {
             left: 0,
             behavior: "instant"
         });
+
+
+        updateNavbarBackground();
     }
 
-    /* HAMBURGER */
+
+
+    // HAMBURGER 
 
     toggle.addEventListener("click", () => {
         if (menuOpen) {
@@ -103,7 +120,7 @@ function initNavbar() {
         }
     });
 
-    /* ESCAPE KEY */
+    // ESCAPE KEY 
 
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && menuOpen) {
@@ -112,7 +129,7 @@ function initNavbar() {
         }
     });
 
-    /* DESKTOP CARD HOVER */
+    // DESKTOP CARD HOVER //
 
     cards.forEach((card) => {
         card.addEventListener("pointerenter", (event) => {
@@ -131,7 +148,7 @@ function initNavbar() {
 
 
 
-    /* MENU NAVIGATION */
+    // MENU NAVIGATION 
 
     cards.forEach((card) => {
         card.addEventListener("click", (event) => {
@@ -184,7 +201,7 @@ function initNavbar() {
     });
 
 
-    /* LOGO NAVIGATION */
+    // LOGO NAVIGATION 
 
     if (logo) {
         logo.addEventListener("click", () => {
@@ -193,9 +210,9 @@ function initNavbar() {
     }
 }
 
-/* =========================
-   LOAD FOOTER
-========================= */
+
+// LOAD FOOTER
+
 
 async function loadFooter() {
     const placeholder = document.getElementById("footer-placeholder");
@@ -214,9 +231,9 @@ async function loadFooter() {
     }
 }
 
-/* =========================
-   INITIALIZE COMPONENTS
-========================= */
+
+// INITIALIZE COMPONENTS
+
 
 loadNavbar();
 loadFooter();
