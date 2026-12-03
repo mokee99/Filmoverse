@@ -211,6 +211,8 @@ function renderArticle(article) {
     document.querySelector('meta[name="twitter:description"]')
         ?.setAttribute("content", socialDescription);
 
+}
+
 
 // RENDER GENRES
 

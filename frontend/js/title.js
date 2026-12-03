@@ -176,6 +176,8 @@ function renderTitle(title) {
     document.querySelector('meta[name="twitter:description"]')
         ?.setAttribute("content", socialDescription);
 
+}
+
 
 // RENDER GENRES
 
