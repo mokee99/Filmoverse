@@ -121,16 +121,60 @@ function renderTitle(title) {
 
     // PAGE METADATA
 
-    if (title.name?.trim()) {
-        document.title = `${title.name} | Filmoverse`;
-    }
+    const pageTitle = title.name?.trim()
+        ? `${title.name} | Filmoverse`
+        : document.title;
 
     const description = document.querySelector('meta[name="description"]');
+    const pageDescription = title.summary?.trim()
+        || description?.content
+        || "";
 
-    if (description && title.summary?.trim()) {
-        description.content = title.summary;
+    const socialDescription = pageDescription.length > 124
+        ? `${pageDescription.slice(0, 121).trimEnd()}...`
+        : pageDescription;
+
+    document.title = pageTitle;
+
+    if (description) {
+        description.content = pageDescription;
     }
-}
+
+    if (title.slug?.current) {
+        const pageUrl = `https://filmoverse.net/title.html?slug=${encodeURIComponent(title.slug.current)}`;
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.rel = "canonical";
+            document.head.appendChild(canonical);
+        }
+
+        canonical.href = pageUrl;
+
+        let ogUrl = document.querySelector('meta[property="og:url"]');
+
+        if (!ogUrl) {
+            ogUrl = document.createElement("meta");
+            ogUrl.setAttribute("property", "og:url");
+            document.head.appendChild(ogUrl);
+        }
+
+        ogUrl.content = pageUrl;
+    }
+
+    document.querySelector('meta[property="og:title"]')
+        ?.setAttribute("content", pageTitle);
+
+    document.querySelector('meta[property="og:description"]')
+        ?.setAttribute("content", socialDescription);
+
+    document.querySelector('meta[name="twitter:title"]')
+        ?.setAttribute("content", pageTitle);
+
+    document.querySelector('meta[name="twitter:description"]')
+        ?.setAttribute("content", socialDescription);
 
 
 // RENDER GENRES

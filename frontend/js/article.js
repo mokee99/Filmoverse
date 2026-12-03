@@ -156,16 +156,60 @@ function renderArticle(article) {
 
     // PAGE METADATA
 
-    if (article.title?.trim()) {
-        document.title = `${article.title} | Filmoverse`;
-    }
+    const pageTitle = article.title?.trim()
+        ? `${article.title} | Filmoverse`
+        : document.title;
 
     const description = document.querySelector('meta[name="description"]');
+    const pageDescription = article.summarySlider?.trim()
+        || description?.content
+        || "";
 
-    if (description && article.summarySlider?.trim()) {
-        description.content = article.summarySlider;
+    const socialDescription = pageDescription.length > 124
+        ? `${pageDescription.slice(0, 121).trimEnd()}...`
+        : pageDescription;
+
+    document.title = pageTitle;
+
+    if (description) {
+        description.content = pageDescription;
     }
-}
+
+    if (article.slug?.current) {
+        const pageUrl = `https://filmoverse.net/article.html?slug=${encodeURIComponent(article.slug.current)}`;
+
+        let canonical = document.querySelector('link[rel="canonical"]');
+
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.rel = "canonical";
+            document.head.appendChild(canonical);
+        }
+
+        canonical.href = pageUrl;
+
+        let ogUrl = document.querySelector('meta[property="og:url"]');
+
+        if (!ogUrl) {
+            ogUrl = document.createElement("meta");
+            ogUrl.setAttribute("property", "og:url");
+            document.head.appendChild(ogUrl);
+        }
+
+        ogUrl.content = pageUrl;
+    }
+
+    document.querySelector('meta[property="og:title"]')
+        ?.setAttribute("content", pageTitle);
+
+    document.querySelector('meta[property="og:description"]')
+        ?.setAttribute("content", socialDescription);
+
+    document.querySelector('meta[name="twitter:title"]')
+        ?.setAttribute("content", pageTitle);
+
+    document.querySelector('meta[name="twitter:description"]')
+        ?.setAttribute("content", socialDescription);
 
 
 // RENDER GENRES
