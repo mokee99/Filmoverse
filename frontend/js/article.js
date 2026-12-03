@@ -176,7 +176,7 @@ function renderArticle(article) {
     }
 
     if (article.slug?.current) {
-        const pageUrl = `https://filmoverse.net/article.html?slug=${encodeURIComponent(article.slug.current)}`;
+        const pageUrl = `https://filmoverse.net/article?slug=${encodeURIComponent(article.slug.current)}`;
 
         let canonical = document.querySelector('link[rel="canonical"]');
 

@@ -31,8 +31,8 @@ async function generateSitemap() {
 
     for (const document of documents) {
         const page = document._type === "movie"
-            ? "title.html"
-            : "article.html";
+            ? "title"
+            : "article";
 
         const url = `${baseUrl}/${page}?slug=${encodeURIComponent(document.slug)}`;
 
